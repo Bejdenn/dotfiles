@@ -13,8 +13,6 @@ _: {
       withPython3 = false;
     };
 
-    programs.lazygit.enable = true;
-
     xdg.desktopEntries = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       nvim = {
         name = "Neovim";
