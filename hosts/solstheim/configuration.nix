@@ -38,6 +38,7 @@
             enable = true;
             config = {
               BASE_URL = "https://miniflux.rohu-themis.ts.net";
+              TRUSTED_REVERSE_PROXY_NETWORKS = "127.0.0.1/24";
               WEBAUTHN = boolToInt true;
               HTTPS = boolToInt true;
               DISABLE_LOCAL_AUTH = boolToInt true;
