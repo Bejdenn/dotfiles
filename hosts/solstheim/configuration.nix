@@ -23,6 +23,10 @@
           ];
         };
       }
+      inputs.home-manager.nixosModules.default
+      {
+        home-manager.useGlobalPkgs = true;
+      }
       {
         services = {
           miniflux = let
