@@ -34,13 +34,19 @@
     ]);
 in {
   flake = {
-    homeModules.${name}.imports = with self.homeModules; [
-      dev
-      git
-      neovim
-      shell
-      ssh
-    ];
+    homeModules.${name} = {
+      imports = with self.homeModules; [
+        dev
+        git
+        neovim
+        shell
+        ssh
+      ];
+
+      home.stateVersion = "25.11";
+
+      programs.home-manager.enable = true;
+    };
 
     nixosModules.${name} = {pkgs, ...}: {
       environment.systemPackages =

@@ -14,10 +14,6 @@ in {
         gnome
         tailscale
       ];
-
-      home.stateVersion = "25.11";
-
-      programs.home-manager.enable = true;
     };
 
     nixosModules.${name} = {
