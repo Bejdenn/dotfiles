@@ -10,6 +10,7 @@
       {
         imports = [./_hardware-configuration.nix];
         networking.hostName = "solstheim";
+        home-manager.users.dennisbejze.imports = [self.homeModules.neovim];
       }
       {
         services = {
