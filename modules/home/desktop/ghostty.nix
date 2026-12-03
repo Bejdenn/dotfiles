@@ -11,7 +11,6 @@ _: {
         settings =
           {
             theme = "light:Catppuccin Frappe,dark:Catppuccin Mocha";
-            font-size = 13;
             window-padding-x = 8;
             window-padding-y = 8;
           }
