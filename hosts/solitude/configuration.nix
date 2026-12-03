@@ -5,22 +5,12 @@
 }: {
   flake.nixosConfigurations.solitude = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.modules.common
-
       self.nixosModules.desktop
-      ({pkgs, ...}: {
-        imports = [
-          ./_hardware-configuration.nix
-          inputs.home-manager.nixosModules.default
-          {
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
-
+      {
+        imports = [./_hardware-configuration.nix];
         networking.hostName = "solitude";
-
-        home-manager.users.dennisbejze = self.homeModules.solitudeModule;
-      })
+        home-manager.users.dennisbejze = self.homeModules.desktop;
+      }
     ];
   };
 }

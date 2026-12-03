@@ -5,17 +5,9 @@
 }: {
   flake.darwinConfigurations.windhelm = inputs.nix-darwin.lib.darwinSystem {
     modules = [
-      self.modules.common
-      self.darwinModules.firefox
+      self.darwinModules.desktop
 
       ({pkgs, ...}: {
-        imports = [
-          inputs.home-manager.darwinModules.default
-          {
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
-
         users.users.dennisbejze.home = "/Users/dennisbejze";
 
         system = {
@@ -71,7 +63,6 @@
             "discord"
             "docker-desktop"
             "fastmail"
-            "firefox"
             "ghostty"
             "handbrake-app"
             "hp-easy-start"
@@ -91,26 +82,20 @@
             "spotify"
             "steam"
             "synology-drive"
-            "tailscale-app"
             "upscayl"
             "utm"
             "xld"
           ];
         };
 
-        home-manager.users.dennisbejze = self.homeModules.windhelmModule;
+        home-manager.users.dennisbejze = self.homeModules.desktop;
 
-        # Necessary for using flakes on this system.
         nix.settings.experimental-features = "nix-command flakes";
 
-        # Set Git commit hash for darwin-version.
         system.configurationRevision = self.rev or self.dirtyRev or null;
 
-        # Used for backwards compatibility, please read the changelog before changing.
-        # $ darwin-rebuild changelog
         system.stateVersion = 6;
 
-        # The platform the configuration will be used on.
         nixpkgs.hostPlatform = "aarch64-darwin";
       })
     ];

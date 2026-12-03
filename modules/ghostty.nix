@@ -19,5 +19,17 @@ _: {
           };
       }
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {package = null;};
+
+    xdg = {
+      enable = true;
+      terminal-exec = {
+        enable = pkgs.stdenv.hostPlatform.isLinux;
+        settings = {
+          default = [
+            "ghostty.desktop"
+          ];
+        };
+      };
+    };
   };
 }
