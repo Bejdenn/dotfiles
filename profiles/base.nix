@@ -97,6 +97,8 @@ in {
       };
 
       nixpkgs.config.allowUnfree = true;
+
+      system.stateVersion = "25.11";
     };
 
     darwinModules.${name} = {pkgs, ...}: {
