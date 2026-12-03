@@ -13,6 +13,7 @@
 
       self.homeModules.base
       self.homeModules.desktop
+      self.homeModules.firefox
       self.homeModules.gnome
     ];
 

@@ -6,6 +6,8 @@
   flake.darwinConfigurations.windhelm = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       self.modules.common
+      self.darwinModules.firefox
+
       ({pkgs, ...}: {
         imports = [
           inputs.home-manager.darwinModules.default

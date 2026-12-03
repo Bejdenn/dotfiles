@@ -130,7 +130,6 @@
         ollama
         spotify
         tailscale
-        firefox
         git
         gnumake
         libnotify
