@@ -27,6 +27,7 @@ in {
           docker
           gnome
           printing
+          shell
           tailscale
         ]
         ++ [
