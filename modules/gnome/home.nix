@@ -1,14 +1,5 @@
 _: {
-  flake = let
-    extensions = pkgs:
-      with pkgs.gnomeExtensions; [
-        alphabetical-app-grid
-        appindicator
-        blur-my-shell
-        night-theme-switcher
-        tophat
-      ];
-  in {
+  flake = {
     homeModules.gnome = {
       config,
       pkgs,
@@ -58,7 +49,13 @@ _: {
                 ];
 
                 "always-show-log-out" = true;
-                enabled-extensions = map (pkg: pkg.extensionUuid) (extensions pkgs);
+                enabled-extensions = map (pkg: pkg.extensionUuid) (with pkgs.gnomeExtensions; [
+                  alphabetical-app-grid
+                  appindicator
+                  blur-my-shell
+                  night-theme-switcher
+                  tophat
+                ]);
               };
 
               "org/gnome/nautilus/preferences" = {
@@ -151,27 +148,5 @@ _: {
           };
         };
       };
-
-    nixosModules.gnome = {
-      pkgs,
-      lib,
-      ...
-    }: {
-      services = {
-        displayManager = {
-          autoLogin.user = "dennisbejze";
-          gdm.enable = true;
-        };
-        desktopManager.gnome.enable = true;
-      };
-
-      qt = {
-        enable = true;
-        platformTheme = "gnome";
-        style = "adwaita-dark";
-      };
-
-      environment.systemPackages = extensions pkgs;
-    };
   };
 }

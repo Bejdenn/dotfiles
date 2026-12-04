@@ -24,13 +24,5 @@ _: {
         };
       };
     };
-
-    nixosModules.tailscale = {
-      services.tailscale.enable = true;
-    };
-
-    modules.darwin.tailscale = {
-      homebrew.casks = ["tailscale-app"];
-    };
   };
 }

@@ -32,13 +32,5 @@ _: {
         }
         // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {package = null;};
     };
-
-    nixosModules.firefox = {pkgs, ...}: {
-      environment.systemPackages = [pkgs.firefox];
-    };
-
-    modules.darwin.firefox = {
-      homebrew.casks = ["firefox"];
-    };
   };
 }

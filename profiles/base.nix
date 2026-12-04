@@ -36,7 +36,6 @@ in {
   flake = {
     homeModules.${name} = {
       imports = with self.homeModules; [
-        dev
         git
         neovim
         shell
