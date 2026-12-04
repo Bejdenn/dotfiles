@@ -5,7 +5,7 @@
 }: {
   flake.darwinConfigurations.windhelm = inputs.nix-darwin.lib.darwinSystem {
     modules = [
-      self.darwinModules.desktop
+      self.modules.darwin.desktop
 
       ({pkgs, ...}: {
         users.users.dennisbejze.home = "/Users/dennisbejze";

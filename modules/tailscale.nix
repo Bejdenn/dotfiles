@@ -29,7 +29,7 @@ _: {
       services.tailscale.enable = true;
     };
 
-    darwinModules.tailscale = {
+    modules.darwin.tailscale = {
       homebrew.casks = ["tailscale-app"];
     };
   };

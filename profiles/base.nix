@@ -107,7 +107,7 @@ in {
       system.stateVersion = "25.11";
     };
 
-    darwinModules.${name} = {pkgs, ...}: {
+    modules.darwin.${name} = {pkgs, ...}: {
       environment.systemPackages = commonPackages pkgs;
     };
   };

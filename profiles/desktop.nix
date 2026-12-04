@@ -118,8 +118,8 @@ in {
       ];
     };
 
-    darwinModules.${name} = {
-      imports = with self.darwinModules;
+    modules.darwin.${name} = {
+      imports = with self.modules.darwin;
         [
           base
           firefox

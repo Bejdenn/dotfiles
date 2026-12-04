@@ -37,7 +37,7 @@ _: {
       environment.systemPackages = [pkgs.firefox];
     };
 
-    darwinModules.firefox = _: {
+    modules.darwin.firefox = {
       homebrew.casks = ["firefox"];
     };
   };
