@@ -13,6 +13,18 @@ _: {
       withPython3 = false;
     };
 
+    home.file."${config.xdg.configHome}/nvim" = let
+      nvimConfig =
+        builtins.filterSource
+        (path: type:
+          lib.removePrefix "${toString ./config}/" (toString path)
+          != "lazy-lock.json")
+        ./config;
+    in {
+      recursive = true;
+      source = nvimConfig;
+    };
+
     xdg.desktopEntries = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       nvim = {
         name = "Neovim";
