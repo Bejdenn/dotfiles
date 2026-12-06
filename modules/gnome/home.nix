@@ -3,6 +3,7 @@ _: {
     homeModules.gnome =
       {
         config,
+        osConfig,
         pkgs,
         lib,
         ...
@@ -15,7 +16,7 @@ _: {
         options = {
           homeModules.gnome = {
             enable = mkOption {
-              default = pkgs.stdenv.hostPlatform.isLinux; # FIXME: Should be dependent on enable state of GNOME itself
+              default = osConfig.services.desktopManager.gnome.enable;
               type = with types; bool;
               description = ''
                 Enable home-manager module to apply various customizations to GNOME.
@@ -24,6 +25,12 @@ _: {
           };
         };
         config = mkIf cfg.enable {
+          assertions = [
+            {
+              assertion = pkgs.stdenv.hostPlatform.isLinux;
+              message = "homeModules.gnome is only supported on Linux.";
+            }
+          ];
           dconf = {
             enable = true;
             settings = {
