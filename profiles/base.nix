@@ -4,6 +4,7 @@
     [
       bat
       btop
+      devenv
       eza
       fastfetch
       fd
