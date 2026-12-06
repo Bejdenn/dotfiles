@@ -1,13 +1,14 @@
 _: {
   flake = {
-    homeModules.firefox = {
-      config,
-      pkgs,
-      lib,
-      ...
-    }: {
-      programs.firefox =
-        {
+    homeModules.firefox =
+      {
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
+      {
+        programs.firefox = {
           enable = true;
 
           configPath = "${config.xdg.configHome}/mozilla/firefox";
@@ -18,7 +19,12 @@ _: {
 
           profiles.default = {
             settings = {
-              "browser.uiCustomization.horizontalTabstrip" = ["firefox-view-button" "tabbrowser-tabs" "new-tab-button" "alltabs-button"];
+              "browser.uiCustomization.horizontalTabstrip" = [
+                "firefox-view-button"
+                "tabbrowser-tabs"
+                "new-tab-button"
+                "alltabs-button"
+              ];
               "sidebar.main.tools" = "syncedtabs,history,bookmarks";
               "sidebar.verticalTabs" = true;
               "sidebar.visibility" = "expand-on-hover";
@@ -30,7 +36,7 @@ _: {
             };
           };
         }
-        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {package = null;};
-    };
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin { package = null; };
+      };
   };
 }

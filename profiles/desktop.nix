@@ -2,9 +2,11 @@
   self,
   inputs,
   ...
-}: let
+}:
+let
   name = "desktop";
-in {
+in
+{
   flake = {
     homeModules.${name} = {
       imports = with self.homeModules; [
@@ -16,110 +18,114 @@ in {
       ];
     };
 
-    nixosModules.${name} = {
-      pkgs,
-      lib,
-      ...
-    }: {
-      imports = with self.nixosModules;
-        [
-          base
-          docker
-          gnome
-          printing
-          shell
-          tailscale
-        ]
-        ++ [
-          inputs.home-manager.nixosModules.default
-          {
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
-
-      services = {
-        xserver = {
-          enable = true;
-          excludePackages = with pkgs; [
-            xterm
+    nixosModules.${name} =
+      {
+        pkgs,
+        lib,
+        ...
+      }:
+      {
+        imports =
+          with self.nixosModules;
+          [
+            base
+            docker
+            gnome
+            printing
+            shell
+            tailscale
+          ]
+          ++ [
+            inputs.home-manager.nixosModules.default
+            {
+              home-manager.useGlobalPkgs = true;
+            }
           ];
-          xkb = {
-            layout = "us";
+
+        services = {
+          xserver = {
+            enable = true;
+            excludePackages = with pkgs; [
+              xterm
+            ];
+            xkb = {
+              layout = "us";
+            };
+          };
+
+          pulseaudio.enable = false;
+          pipewire = {
+            enable = true;
+            alsa.enable = true;
+            alsa.support32Bit = true;
+            pulse.enable = true;
           };
         };
 
-        pulseaudio.enable = false;
-        pipewire = {
-          enable = true;
-          alsa.enable = true;
-          alsa.support32Bit = true;
-          pulse.enable = true;
+        security.rtkit.enable = true;
+
+        users.users.dennisbejze = {
+          isNormalUser = true;
+          description = "Dennis Bejze";
+          extraGroups = [
+            "networkmanager"
+            "wheel"
+          ];
+          shell = lib.mkForce pkgs.zsh;
         };
-      };
 
-      security.rtkit.enable = true;
-
-      users.users.dennisbejze = {
-        isNormalUser = true;
-        description = "Dennis Bejze";
-        extraGroups = [
-          "networkmanager"
-          "wheel"
-        ];
-        shell = lib.mkForce pkgs.zsh;
-      };
-
-      programs = {
-        _1password.enable = true;
-        _1password-gui = {
-          enable = true;
-          polkitPolicyOwners = ["dennisbejze"];
+        programs = {
+          _1password.enable = true;
+          _1password-gui = {
+            enable = true;
+            polkitPolicyOwners = [ "dennisbejze" ];
+          };
+          nix-ld = {
+            enable = true;
+            libraries = with pkgs; [
+              icu
+            ];
+          };
+          localsend.enable = true;
         };
-        nix-ld = {
-          enable = true;
-          libraries = with pkgs; [
-            icu
+
+        environment = {
+          # HACK: The eza plugin in zsh cannot reliably apply the aliases
+          # if the default ones are not cleared
+          shellAliases = {
+            l = null;
+            ll = null;
+            ls = null;
+          };
+          localBinInPath = true;
+          sessionVariables = {
+            TERMINAL = "ghostty";
+            MANPAGER = "nvim +Man!";
+          };
+
+          systemPackages = with pkgs; [
+            _1password-cli
+            _1password-gui
+            discord
+            ghostty
+            libreoffice
+            obsidian
+            spotify
+            gnumake
+            libnotify
+            man
+            wl-clipboard
           ];
         };
-        localsend.enable = true;
-      };
 
-      environment = {
-        # HACK: The eza plugin in zsh cannot reliably apply the aliases
-        # if the default ones are not cleared
-        shellAliases = {
-          l = null;
-          ll = null;
-          ls = null;
-        };
-        localBinInPath = true;
-        sessionVariables = {
-          TERMINAL = "ghostty";
-          MANPAGER = "nvim +Man!";
-        };
-
-        systemPackages = with pkgs; [
-          _1password-cli
-          _1password-gui
-          discord
-          ghostty
-          libreoffice
-          obsidian
-          spotify
-          gnumake
-          libnotify
-          man
-          wl-clipboard
+        fonts.packages = with pkgs; [
+          nerd-fonts.jetbrains-mono
         ];
       };
 
-      fonts.packages = with pkgs; [
-        nerd-fonts.jetbrains-mono
-      ];
-    };
-
     modules.darwin.${name} = {
-      imports = with self.modules.darwin;
+      imports =
+        with self.modules.darwin;
         [
           base
           firefox

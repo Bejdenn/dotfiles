@@ -2,13 +2,14 @@
   self,
   inputs,
   ...
-}: {
+}:
+{
   flake.nixosConfigurations.solstheim = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       self.nixosModules.base
       self.nixosModules.tailscale
       {
-        imports = [./_hardware-configuration.nix];
+        imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "solstheim";
         home-manager.users.dennisbejze = _: {
           imports = [
@@ -29,22 +30,21 @@
       }
       {
         services = {
-          miniflux = let
-            boolToInt = b:
-              if b
-              then 1
-              else 0;
-          in {
-            enable = true;
-            config = {
-              BASE_URL = "https://miniflux.rohu-themis.ts.net";
-              TRUSTED_REVERSE_PROXY_NETWORKS = "127.0.0.1/24";
-              WEBAUTHN = boolToInt true;
-              HTTPS = boolToInt true;
-              DISABLE_LOCAL_AUTH = boolToInt true;
-              CREATE_ADMIN = false;
+          miniflux =
+            let
+              boolToInt = b: if b then 1 else 0;
+            in
+            {
+              enable = true;
+              config = {
+                BASE_URL = "https://miniflux.rohu-themis.ts.net";
+                TRUSTED_REVERSE_PROXY_NETWORKS = "127.0.0.1/24";
+                WEBAUTHN = boolToInt true;
+                HTTPS = boolToInt true;
+                DISABLE_LOCAL_AUTH = boolToInt true;
+                CREATE_ADMIN = false;
+              };
             };
-          };
 
           libretranslate = {
             enable = true;

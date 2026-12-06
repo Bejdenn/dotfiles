@@ -1,5 +1,5 @@
 _: {
   flake.modules.darwin.firefox = {
-    homebrew.casks = ["firefox"];
+    homebrew.casks = [ "firefox" ];
   };
 }

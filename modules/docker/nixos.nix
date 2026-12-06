@@ -1,24 +1,26 @@
 _: {
-  flake.nixosModules.docker = {
-    pkgs,
-    lib,
-    ...
-  }: {
-    virtualisation.docker = {
-      enable = false;
+  flake.nixosModules.docker =
+    {
+      pkgs,
+      lib,
+      ...
+    }:
+    {
+      virtualisation.docker = {
+        enable = false;
 
-      rootless = {
-        enable = true;
-        setSocketVariable = true;
+        rootless = {
+          enable = true;
+          setSocketVariable = true;
+        };
       };
-    };
 
-    boot.kernel.sysctl = {
-      "net.ipv4.ip_forward" = 1;
-    };
+      boot.kernel.sysctl = {
+        "net.ipv4.ip_forward" = 1;
+      };
 
-    environment.systemPackages = with pkgs; [
-      lazydocker
-    ];
-  };
+      environment.systemPackages = with pkgs; [
+        lazydocker
+      ];
+    };
 }

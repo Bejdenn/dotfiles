@@ -2,12 +2,13 @@
   self,
   inputs,
   ...
-}: {
+}:
+{
   flake.darwinConfigurations.windhelm = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       self.modules.darwin.desktop
 
-      ({pkgs, ...}: {
+      ({ pkgs, ... }: {
         users.users.dennisbejze.home = "/Users/dennisbejze";
 
         system = {
@@ -17,19 +18,19 @@
             orientation = "left";
             minimize-to-application = true;
             persistent-apps = [
-              {app = "/System/Applications/Apps.app";}
-              {app = "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app";}
-              {app = "/System/Applications/Messages.app";}
-              {app = "/Applications/Fastmail.app";}
-              {app = "/System/Applications/Calendar.app";}
-              {app = "/System/Applications/Maps.app";}
-              {app = "/System/Applications/Photos.app";}
-              {app = "/System/Applications/Reminders.app";}
-              {app = "/Applications/Spotify.app";}
-              {app = "/Applications/Obsidian.app";}
-              {app = "/Applications/Ghostty.app";}
-              {app = "/System/Applications/App Store.app";}
-              {app = "/System/Applications/System Settings.app";}
+              { app = "/System/Applications/Apps.app"; }
+              { app = "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app"; }
+              { app = "/System/Applications/Messages.app"; }
+              { app = "/Applications/Fastmail.app"; }
+              { app = "/System/Applications/Calendar.app"; }
+              { app = "/System/Applications/Maps.app"; }
+              { app = "/System/Applications/Photos.app"; }
+              { app = "/System/Applications/Reminders.app"; }
+              { app = "/Applications/Spotify.app"; }
+              { app = "/Applications/Obsidian.app"; }
+              { app = "/Applications/Ghostty.app"; }
+              { app = "/System/Applications/App Store.app"; }
+              { app = "/System/Applications/System Settings.app"; }
             ];
           };
         };

@@ -1,39 +1,45 @@
-{self, ...}: let
+{ self, ... }:
+let
   name = "base";
-  commonPackages = pkgs: (with pkgs;
-    [
-      bat
-      btop
-      devenv
-      eza
-      fastfetch
-      fd
-      fzf
-      git
-      gum
-      imagemagick
-      jq
-      jqp
-      just
-      pandoc
-      ripgrep
-      sqlite
-      tealdeer
-      unzip
-      wget
-    ]
-    # TODO: Remove global language tools in favor of devShells
-    ++ [
-      cargo
-      go
-      nodejs_latest
-      pnpm
-      python3
-      rustc
-      texliveFull
-      uv
-    ]);
-in {
+  commonPackages =
+    pkgs:
+    (
+      with pkgs;
+      [
+        bat
+        btop
+        devenv
+        eza
+        fastfetch
+        fd
+        fzf
+        git
+        gum
+        imagemagick
+        jq
+        jqp
+        just
+        pandoc
+        ripgrep
+        sqlite
+        tealdeer
+        unzip
+        wget
+      ]
+      # TODO: Remove global language tools in favor of devShells
+      ++ [
+        cargo
+        go
+        nodejs_latest
+        pnpm
+        python3
+        rustc
+        texliveFull
+        uv
+      ]
+    );
+in
+{
   flake = {
     homeModules.${name} = {
       imports = with self.homeModules; [
@@ -48,12 +54,10 @@ in {
       programs.home-manager.enable = true;
     };
 
-    nixosModules.${name} = {pkgs, ...}: {
-      environment.systemPackages =
-        (commonPackages pkgs)
-        ++ [
-          pkgs.gcc
-        ];
+    nixosModules.${name} = { pkgs, ... }: {
+      environment.systemPackages = (commonPackages pkgs) ++ [
+        pkgs.gcc
+      ];
 
       boot = {
         loader.systemd-boot.enable = true;
@@ -107,7 +111,7 @@ in {
       system.stateVersion = "25.11";
     };
 
-    modules.darwin.${name} = {pkgs, ...}: {
+    modules.darwin.${name} = { pkgs, ... }: {
       environment.systemPackages = commonPackages pkgs;
     };
   };

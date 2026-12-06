@@ -1,28 +1,30 @@
 _: {
   flake = {
-    homeModules.tailscale = {
-      pkgs,
-      lib,
-      ...
-    }: {
-      systemd.user.services.tailscale-systray = {
-        Unit = {
-          Description = "Tailscale System Tray";
-          Documentation = "https://tailscale.com/kb/1597/linux-systray";
-          Requires = ["dbus.service"];
-          After = ["dbus.service"];
-          PartOf = ["default.target"];
-        };
+    homeModules.tailscale =
+      {
+        pkgs,
+        lib,
+        ...
+      }:
+      {
+        systemd.user.services.tailscale-systray = {
+          Unit = {
+            Description = "Tailscale System Tray";
+            Documentation = "https://tailscale.com/kb/1597/linux-systray";
+            Requires = [ "dbus.service" ];
+            After = [ "dbus.service" ];
+            PartOf = [ "default.target" ];
+          };
 
-        Service = {
-          Type = "simple";
-          ExecStart = "${lib.getExe' pkgs.tailscale "tailscale systray"}";
-        };
+          Service = {
+            Type = "simple";
+            ExecStart = "${lib.getExe' pkgs.tailscale "tailscale systray"}";
+          };
 
-        Install = {
-          WantedBy = ["default.target"];
+          Install = {
+            WantedBy = [ "default.target" ];
+          };
         };
       };
-    };
   };
 }

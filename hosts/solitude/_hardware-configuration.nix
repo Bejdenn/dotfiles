@@ -3,7 +3,8 @@
   lib,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
@@ -16,11 +17,12 @@
         "usb_storage"
         "sd_mod"
       ];
-      kernelModules = [];
-      luks.devices."luks-cf4a9bca-59cf-44d0-a9b0-42bc80cdb01e".device = "/dev/disk/by-uuid/cf4a9bca-59cf-44d0-a9b0-42bc80cdb01e";
+      kernelModules = [ ];
+      luks.devices."luks-cf4a9bca-59cf-44d0-a9b0-42bc80cdb01e".device =
+        "/dev/disk/by-uuid/cf4a9bca-59cf-44d0-a9b0-42bc80cdb01e";
     };
-    kernelModules = ["kvm-amd"];
-    extraModulePackages = [];
+    kernelModules = [ "kvm-amd" ];
+    extraModulePackages = [ ];
   };
 
   fileSystems."/" = {

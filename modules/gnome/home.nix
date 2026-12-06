@@ -1,14 +1,17 @@
 _: {
   flake = {
-    homeModules.gnome = {
-      config,
-      pkgs,
-      lib,
-      ...
-    }: let
-      cfg = config.homeModules.gnome;
-    in
-      with lib; {
+    homeModules.gnome =
+      {
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
+      let
+        cfg = config.homeModules.gnome;
+      in
+      with lib;
+      {
         options = {
           homeModules.gnome = {
             enable = mkOption {
@@ -49,13 +52,16 @@ _: {
                 ];
 
                 "always-show-log-out" = true;
-                enabled-extensions = map (pkg: pkg.extensionUuid) (with pkgs.gnomeExtensions; [
-                  alphabetical-app-grid
-                  appindicator
-                  blur-my-shell
-                  night-theme-switcher
-                  tophat
-                ]);
+                enabled-extensions = map (pkg: pkg.extensionUuid) (
+                  with pkgs.gnomeExtensions;
+                  [
+                    alphabetical-app-grid
+                    appindicator
+                    blur-my-shell
+                    night-theme-switcher
+                    tophat
+                  ]
+                );
               };
 
               "org/gnome/nautilus/preferences" = {
@@ -77,25 +83,25 @@ _: {
               };
 
               "org/gnome/desktop/wm/keybindings" = {
-                toggle-fullscreen = ["F11"];
-                switch-to-workspace-1 = ["<Super>1"];
-                switch-to-workspace-2 = ["<Super>2"];
-                switch-to-workspace-3 = ["<Super>3"];
-                switch-to-workspace-4 = ["<Super>4"];
-                move-to-workspace-1 = ["<Shift><Super>1"];
-                move-to-workspace-2 = ["<Shift><Super>2"];
-                move-to-workspace-3 = ["<Shift><Super>3"];
-                move-to-workspace-4 = ["<Shift><Super>4"];
-                switch-input-source = [];
+                toggle-fullscreen = [ "F11" ];
+                switch-to-workspace-1 = [ "<Super>1" ];
+                switch-to-workspace-2 = [ "<Super>2" ];
+                switch-to-workspace-3 = [ "<Super>3" ];
+                switch-to-workspace-4 = [ "<Super>4" ];
+                move-to-workspace-1 = [ "<Shift><Super>1" ];
+                move-to-workspace-2 = [ "<Shift><Super>2" ];
+                move-to-workspace-3 = [ "<Shift><Super>3" ];
+                move-to-workspace-4 = [ "<Shift><Super>4" ];
+                switch-input-source = [ ];
               };
 
               "org/gnome/shell/keybindings" = {
-                switch-to-application-1 = ["<Alt>1"];
-                switch-to-application-2 = ["<Alt>2"];
-                switch-to-application-3 = ["<Alt>3"];
-                switch-to-application-4 = ["<Alt>4"];
-                switch-to-application-5 = ["<Alt>5"];
-                switch-to-application-6 = ["<Alt>6"];
+                switch-to-application-1 = [ "<Alt>1" ];
+                switch-to-application-2 = [ "<Alt>2" ];
+                switch-to-application-3 = [ "<Alt>3" ];
+                switch-to-application-4 = [ "<Alt>4" ];
+                switch-to-application-5 = [ "<Alt>5" ];
+                switch-to-application-6 = [ "<Alt>6" ];
               };
 
               "org/gnome/mutter" = {
@@ -107,7 +113,7 @@ _: {
               };
 
               "org/gnome/desktop/wm/keybindings" = {
-                close = ["<Super>w"];
+                close = [ "<Super>w" ];
               };
 
               "org/gnome/settings-daemon/plugins/media-keys" = {
