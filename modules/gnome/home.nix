@@ -128,12 +128,6 @@ _: {
                 ];
               };
 
-              "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
-                name = "1Password Quick Access";
-                command = "1password --quick-access";
-                binding = "<Shift><Control>space";
-              };
-
               "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
                 name = "Open Terminal";
                 command = "ghostty";
