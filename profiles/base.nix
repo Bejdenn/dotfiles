@@ -55,6 +55,10 @@ in
     };
 
     nixosModules.${name} = { pkgs, ... }: {
+      imports = with self.modules.generic; [
+        nh
+      ];
+
       environment.systemPackages = (commonPackages pkgs) ++ [
         pkgs.gcc
       ];
@@ -112,6 +116,10 @@ in
     };
 
     modules.darwin.${name} = { pkgs, ... }: {
+      imports = with self.modules.generic; [
+        nh
+      ];
+
       environment.systemPackages = commonPackages pkgs;
     };
   };
