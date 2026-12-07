@@ -15,13 +15,7 @@ _: {
       {
         options = {
           homeModules.gnome = {
-            enable = mkOption {
-              default = osConfig.services.desktopManager.gnome.enable;
-              type = with types; bool;
-              description = ''
-                Enable home-manager module to apply various customizations to GNOME.
-              '';
-            };
+            enable = mkEnableOption "homeModules.gnome";
           };
         };
         config = mkIf cfg.enable {
