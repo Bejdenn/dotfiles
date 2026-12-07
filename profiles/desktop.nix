@@ -39,7 +39,6 @@ in
           [
             base
             docker
-            gnome
             printing
             shell
             tailscale
