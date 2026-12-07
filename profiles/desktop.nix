@@ -98,8 +98,6 @@ in
           };
 
           systemPackages = with pkgs; [
-            _1password-cli
-            _1password-gui
             discord
             ghostty
             libreoffice
