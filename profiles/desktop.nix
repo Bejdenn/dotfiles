@@ -80,12 +80,6 @@ in
             enable = true;
             polkitPolicyOwners = [ "dennisbejze" ];
           };
-          nix-ld = {
-            enable = true;
-            libraries = with pkgs; [
-              icu
-            ];
-          };
           localsend.enable = true;
         };
 
