@@ -3,7 +3,6 @@ _: {
     homeModules.gnome =
       {
         config,
-        osConfig,
         pkgs,
         lib,
         ...
