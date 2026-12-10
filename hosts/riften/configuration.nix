@@ -47,7 +47,7 @@
             };
 
             openssh = {
-              enabled = true;
+              enable = true;
               ports = [ 22 ];
             };
           };
