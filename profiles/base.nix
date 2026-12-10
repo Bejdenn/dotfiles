@@ -8,7 +8,6 @@ let
       [
         bat
         btop
-        devenv
         eza
         fastfetch
         fd
@@ -58,6 +57,7 @@ in
       imports =
         with self.modules.generic;
         [
+          devenv
           nh
         ]
         ++ [ inputs.nvim.modules.generic.nvim ];
@@ -122,6 +122,7 @@ in
       imports =
         with self.modules.generic;
         [
+          devenv
           nh
         ]
         ++ [ inputs.nvim.modules.generic.nvim ];
