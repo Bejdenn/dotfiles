@@ -72,16 +72,6 @@ in
 
         security.rtkit.enable = true;
 
-        users.users.dennisbejze = {
-          isNormalUser = true;
-          description = "Dennis Bejze";
-          extraGroups = [
-            "networkmanager"
-            "wheel"
-          ];
-          shell = lib.mkForce pkgs.zsh;
-        };
-
         programs = {
           _1password.enable = true;
           _1password-gui = {
