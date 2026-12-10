@@ -103,6 +103,7 @@ in
           "networkmanager"
           "wheel"
         ];
+        shell = pkgs.zsh;
       };
 
       nixpkgs.config.allowUnfree = true;
