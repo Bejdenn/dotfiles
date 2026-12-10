@@ -3,40 +3,26 @@ let
   name = "base";
   commonPackages =
     pkgs:
-    (
-      with pkgs;
-      [
-        bat
-        btop
-        eza
-        fastfetch
-        fd
-        fzf
-        git
-        gum
-        imagemagick
-        jq
-        jqp
-        just
-        pandoc
-        ripgrep
-        sqlite
-        tealdeer
-        unzip
-        wget
-      ]
-      # TODO: Remove global language tools in favor of devShells
-      ++ [
-        cargo
-        go
-        nodejs_latest
-        pnpm
-        python3
-        rustc
-        texliveFull
-        uv
-      ]
-    );
+    (with pkgs; [
+      bat
+      btop
+      eza
+      fastfetch
+      fd
+      fzf
+      git
+      gum
+      imagemagick
+      jq
+      jqp
+      just
+      pandoc
+      ripgrep
+      sqlite
+      tealdeer
+      unzip
+      wget
+    ]);
 in
 {
   flake = {
