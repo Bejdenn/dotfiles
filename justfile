@@ -1,30 +1,22 @@
-hostname := `hostname`
-
 default: switch
 
-update:
-    nix flake update
-
 [macos]
-upgrade: update switch
+upgrade:
+    nh darwin switch -u --commit-lock-file .
     brew update && brew upgrade
     brew services restart ollama
 
 [linux]
-upgrade: update switch
-
-check-dirty:
-    @count=$(git rev-list --count @{u}..HEAD) && [ "$count" -gt 0 ] && gum log -lwarn "There are $count unpushed commits—push them so all hosts stay up‑to‑date." || true
+upgrade:
+    nh os switch -u --commit-lock-file .
 
 [macos]
-switch: check-dirty
-    sudo darwin-rebuild switch --flake ".#{{ hostname }}"
+switch:
+    nh darwin switch .
 
 [linux]
-switch: check-dirty
-    sudo nixos-rebuild switch --flake ".#{{ hostname }}"
+switch:
+    nh os switch .
 
 gc:
-    nix-collect-garbage -d
-    nix-collect-garbage --delete-older-than 7d
-    nix-store --gc
+    nh clean all
