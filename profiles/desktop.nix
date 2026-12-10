@@ -35,22 +35,14 @@ in
         ...
       }:
       {
-        imports =
-          with self.nixosModules;
-          [
-            base
-            _1password
-            docker
-            printing
-            shell
-            tailscale
-          ]
-          ++ [
-            inputs.home-manager.nixosModules.default
-            {
-              home-manager.useGlobalPkgs = true;
-            }
-          ];
+        imports = with self.nixosModules; [
+          base
+          _1password
+          docker
+          printing
+          shell
+          tailscale
+        ];
 
         services = {
           xserver = {
@@ -109,20 +101,12 @@ in
       };
 
     modules.darwin.${name} = {
-      imports =
-        with self.modules.darwin;
-        [
-          base
-          _1password
-          firefox
-          tailscale
-        ]
-        ++ [
-          inputs.home-manager.darwinModules.default
-          {
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
+      imports = with self.modules.darwin; [
+        base
+        _1password
+        firefox
+        tailscale
+      ];
     };
   };
 }

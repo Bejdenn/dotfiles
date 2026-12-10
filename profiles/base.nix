@@ -60,7 +60,13 @@ in
           devenv
           nh
         ]
-        ++ [ inputs.nvim.modules.generic.nvim ];
+        ++ [ inputs.nvim.modules.generic.nvim ]
+        ++ [
+          inputs.home-manager.nixosModules.default
+          {
+            home-manager.useGlobalPkgs = true;
+          }
+        ];
 
       environment.systemPackages = (commonPackages pkgs) ++ [
         pkgs.gcc
@@ -125,7 +131,13 @@ in
           devenv
           nh
         ]
-        ++ [ inputs.nvim.modules.generic.nvim ];
+        ++ [ inputs.nvim.modules.generic.nvim ]
+        ++ [
+          inputs.home-manager.darwinModules.default
+          {
+            home-manager.useGlobalPkgs = true;
+          }
+        ];
 
       environment.systemPackages = commonPackages pkgs;
     };

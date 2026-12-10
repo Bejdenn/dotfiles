@@ -11,22 +11,7 @@
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "solstheim";
-        home-manager.users.dennisbejze = _: {
-          imports = [
-            self.homeModules.neovim
-            {
-              # FIXME: The base profile for home-manager makes too many assumptions about
-              # the target machine (e.g. 1Password needs to be installed for commit signing)
-              # so I cannot import that but need these two lines home-manager.
-              home.stateVersion = "25.11";
-              programs.home-manager.enable = true;
-            }
-          ];
-        };
-      }
-      inputs.home-manager.nixosModules.default
-      {
-        home-manager.useGlobalPkgs = true;
+        home-manager.users.dennisbejze = self.homeModules.base;
       }
       {
         services = {
