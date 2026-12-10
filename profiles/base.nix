@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, inputs, ... }:
 let
   name = "base";
   commonPackages =
@@ -55,9 +55,12 @@ in
     };
 
     nixosModules.${name} = { pkgs, ... }: {
-      imports = with self.modules.generic; [
-        nh
-      ];
+      imports =
+        with self.modules.generic;
+        [
+          nh
+        ]
+        ++ [ inputs.nvim.modules.generic.nvim ];
 
       environment.systemPackages = (commonPackages pkgs) ++ [
         pkgs.gcc
@@ -116,9 +119,12 @@ in
     };
 
     modules.darwin.${name} = { pkgs, ... }: {
-      imports = with self.modules.generic; [
-        nh
-      ];
+      imports =
+        with self.modules.generic;
+        [
+          nh
+        ]
+        ++ [ inputs.nvim.modules.generic.nvim ];
 
       environment.systemPackages = commonPackages pkgs;
     };
