@@ -18,6 +18,7 @@ in
       {
         imports = with self.homeModules; [
           base
+          _1password
           firefox
           ghostty
           gnome
@@ -38,6 +39,7 @@ in
           with self.nixosModules;
           [
             base
+            _1password
             docker
             printing
             shell
@@ -72,14 +74,7 @@ in
 
         security.rtkit.enable = true;
 
-        programs = {
-          _1password.enable = true;
-          _1password-gui = {
-            enable = true;
-            polkitPolicyOwners = [ "dennisbejze" ];
-          };
-          localsend.enable = true;
-        };
+        programs.localsend.enable = true;
 
         environment = {
           # HACK: The eza plugin in zsh cannot reliably apply the aliases
@@ -118,6 +113,7 @@ in
         with self.modules.darwin;
         [
           base
+          _1password
           firefox
           tailscale
         ]
