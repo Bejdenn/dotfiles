@@ -13,23 +13,21 @@
         networking.hostName = "solstheim";
         home-manager.users.dennisbejze = self.homeModules.base;
       }
-      {
+      ({ lib, ... }: {
         services = {
-          miniflux =
-            let
-              boolToInt = b: if b then 1 else 0;
-            in
-            {
-              enable = true;
-              config = {
-                BASE_URL = "https://miniflux.rohu-themis.ts.net";
-                TRUSTED_REVERSE_PROXY_NETWORKS = "127.0.0.1/24";
-                WEBAUTHN = boolToInt true;
-                HTTPS = boolToInt true;
-                DISABLE_LOCAL_AUTH = boolToInt true;
-                CREATE_ADMIN = false;
-              };
+          miniflux = {
+            enable = true;
+            config = {
+              BASE_URL = "https://miniflux.rohu-themis.ts.net";
+              TRUSTED_REVERSE_PROXY_NETWORKS = "127.0.0.1/24";
+              CREATE_ADMIN = false;
+            }
+            // lib.mapAttrs (name: value: if value then 1 else 0) {
+              WEBAUTHN = true;
+              HTTPS = true;
+              DISABLE_LOCAL_AUTH = true;
             };
+          };
 
           libretranslate = {
             enable = true;
@@ -81,7 +79,7 @@
 
           openssh.enable = true;
         };
-      }
+      })
     ];
   };
 }
