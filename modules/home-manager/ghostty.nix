@@ -10,7 +10,7 @@ _: {
         enable = true;
         enableZshIntegration = true;
         settings = {
-          theme = "light:Catppuccin Frappe,dark:Catppuccin Mocha";
+          theme = "Catppuccin Mocha";
           window-padding-x = 8;
           window-padding-y = 8;
         }
