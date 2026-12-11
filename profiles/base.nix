@@ -52,7 +52,8 @@ in
           {
             home-manager.useGlobalPkgs = true;
           }
-        ];
+        ]
+        ++ (with self.nixosModules; [ shell ]);
 
       environment.systemPackages = (commonPackages pkgs) ++ [
         pkgs.gcc

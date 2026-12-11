@@ -39,7 +39,6 @@ in
           _1password
           docker
           printing
-          shell
           tailscale
         ];
 
