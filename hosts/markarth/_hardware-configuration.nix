@@ -11,18 +11,13 @@
   boot = {
     initrd = {
       luks = {
-        devices."luks-a7282094-d378-41e9-afa1-e4b887d4470d".device =
-          "/dev/disk/by-uuid/a7282094-d378-41e9-afa1-e4b887d4470d";
         devices."luks-eabc3849-59d4-4e8b-ae32-174e625bad30".device =
           "/dev/disk/by-uuid/eabc3849-59d4-4e8b-ae32-174e625bad30";
       };
-
       availableKernelModules = [
         "xhci_pci"
         "ahci"
         "nvme"
-        "usb_storage"
-        "sd_mod"
         "rtsx_pci_sdmmc"
       ];
       kernelModules = [ ];
