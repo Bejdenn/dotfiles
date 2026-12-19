@@ -8,6 +8,7 @@
     modules = [
       self.nixosModules.base
       self.nixosModules.tailscale
+      inputs.ntrss.nixosModules.default
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "solstheim";
@@ -26,6 +27,7 @@
               WEBAUTHN = true;
               HTTPS = true;
               DISABLE_LOCAL_AUTH = true;
+              FETCHER_ALLOW_PRIVATE_NETWORKS = true;
             };
           };
 
@@ -78,6 +80,13 @@
           };
 
           openssh.enable = true;
+
+          ntrss = {
+            enable = true;
+            configFile = "/etc/ntrss/config.json";
+            environmentFile = "/run/secrets/ntrss.env";
+          };
+        };
         };
       })
     ];
