@@ -22,35 +22,36 @@
     kernelModules = [ ];
     extraModulePackages = [ ];
   };
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-uuid/97038883-462a-497a-b5a2-e14feeda2135";
+      fsType = "ext4";
+    };
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/97038883-462a-497a-b5a2-e14feeda2135";
-    fsType = "ext4";
-  };
+    "/boot" = {
+      device = "/dev/disk/by-uuid/73FD-F82D";
+      fsType = "vfat";
+      options = [
+        "fmask=0077"
+        "dmask=0077"
+      ];
+    };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/73FD-F82D";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
-  };
+    "/mnt/immich" = {
+      device = "192.168.180.210:/volume1/immich-media";
+      fsType = "nfs";
 
-  fileSystems."/mnt/immich" = {
-    device = "192.168.180.210:/volume1/immich-media";
-    fsType = "nfs";
-
-    options = [
-      "nfsvers=3"
-      "rw"
-      "hard"
-      "noatime"
-      "_netdev"
-      "nofail"
-      "noauto"
-      "x-systemd.automount"
-    ];
+      options = [
+        "nfsvers=3"
+        "rw"
+        "hard"
+        "noatime"
+        "_netdev"
+        "nofail"
+        "noauto"
+        "x-systemd.automount"
+      ];
+    };
   };
 
   swapDevices = [
