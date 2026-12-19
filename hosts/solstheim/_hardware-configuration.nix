@@ -37,7 +37,11 @@
     ];
   };
 
-  swapDevices = [ ];
+  swapDevices = [
+    { device = "/dev/vda2"; }
+  ];
+
+  zramSwap.enable = true;
 
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
 }
