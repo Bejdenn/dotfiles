@@ -9,11 +9,21 @@ _: {
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
-        settings = {
-          "mac-mini" = {
-            ForwardAgent = "yes";
-          };
-        };
+        settings =
+          let
+            servers = [
+              "mac-mini"
+              "solstheim"
+              "riften"
+            ];
+          in
+          lib.mergeAttrsList (
+            lib.map (server: {
+              "${server}" = {
+                ForwardAgent = "yes";
+              };
+            }) servers
+          );
       };
     };
 }
