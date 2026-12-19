@@ -67,6 +67,17 @@
             };
           };
 
+          immich = {
+            enable = true;
+            mediaLocation = "/mnt/immich";
+            group = "users";
+            host = "127.0.0.1";
+            settings = {
+              server.externalDomain = "https://immich.rohu-themis.ts.net";
+              machineLearning.facialRecognition.minFaces = 3;
+            };
+          };
+
           postgresql = {
             enable = true;
             identMap = ''
@@ -88,6 +99,9 @@
             environmentFile = "/run/secrets/ntrss.env";
           };
         };
+
+        users.users.immich = {
+          uid = 1039;
         };
       })
     ];

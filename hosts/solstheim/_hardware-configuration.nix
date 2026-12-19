@@ -37,6 +37,22 @@
     ];
   };
 
+  fileSystems."/mnt/immich" = {
+    device = "192.168.180.210:/volume1/immich-media";
+    fsType = "nfs";
+
+    options = [
+      "nfsvers=3"
+      "rw"
+      "hard"
+      "noatime"
+      "_netdev"
+      "nofail"
+      "noauto"
+      "x-systemd.automount"
+    ];
+  };
+
   swapDevices = [
     { device = "/dev/vda2"; }
   ];
