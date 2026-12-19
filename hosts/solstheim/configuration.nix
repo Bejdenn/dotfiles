@@ -31,10 +31,11 @@
             };
           };
 
-          libretranslate = {
-            enable = true;
-            updateModels = true;
-          };
+          # FIXME: Libretranslate fails tests at the moment
+          # libretranslate = {
+          #   enable = true;
+          #   updateModels = true;
+          # };
 
           karakeep = {
             enable = true;
