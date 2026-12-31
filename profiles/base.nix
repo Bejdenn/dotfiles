@@ -46,7 +46,6 @@ in
           devenv
           nh
         ]
-        ++ [ inputs.nvim.modules.generic.nvim ]
         ++ [
           inputs.home-manager.nixosModules.default
           {
@@ -119,7 +118,6 @@ in
           devenv
           nh
         ]
-        ++ [ inputs.nvim.modules.generic.nvim ]
         ++ [
           inputs.home-manager.darwinModules.default
           {
