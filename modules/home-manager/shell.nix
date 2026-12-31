@@ -1,11 +1,6 @@
 _: {
   flake.modules.homeManager.shell =
-    {
-      config,
-      pkgs,
-      lib,
-      ...
-    }:
+    { config, ... }:
     {
       programs.zsh = {
         enable = true;
@@ -15,11 +10,6 @@ _: {
           plugins = [
             "eza"
             "git"
-          ]
-          ++ lib.lists.optionals pkgs.stdenv.hostPlatform.isDarwin [
-            "brew"
-            "docker"
-            "docker-compose"
           ];
         };
       };

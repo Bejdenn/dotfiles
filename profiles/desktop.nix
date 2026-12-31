@@ -97,6 +97,7 @@ in
         base
         _1password
         ai
+        docker
         firefox
         tailscale
       ];

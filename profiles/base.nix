@@ -128,16 +128,12 @@ in
           {
             home-manager.useGlobalPkgs = true;
           }
-        ];
+        ]
+        ++ (with self.modules.darwin; [ homebrew ]);
 
       environment.systemPackages = commonPackages pkgs;
 
       home-manager.users.${username}.imports = [ self.modules.homeManager.base ];
-
-      homebrew = {
-        enable = true;
-        onActivation.cleanup = "zap";
-      };
     };
   };
 

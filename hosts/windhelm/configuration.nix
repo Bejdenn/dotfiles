@@ -43,7 +43,6 @@ in
           immich-cli
           exiftool
           fdupes
-          lazydocker
           mas
           unixtools.watch
         ];
@@ -61,7 +60,6 @@ in
             "blender"
             "connectmenow"
             "discord"
-            "docker-desktop"
             "fastmail"
             "ghostty"
             "handbrake-app"

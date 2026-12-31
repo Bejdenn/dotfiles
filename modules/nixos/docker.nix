@@ -1,4 +1,8 @@
-_: {
+{ self, config, ... }:
+let
+  inherit (config) username;
+in
+{
   flake.modules.nixos.docker =
     {
       pkgs,
@@ -6,6 +10,8 @@ _: {
       ...
     }:
     {
+      home-manager.users.${username}.imports = [ self.modules.homeManager.docker ];
+
       virtualisation.docker = {
         enable = false;
 
