@@ -21,10 +21,6 @@
         flake-parts.follows = "flake-parts";
       };
     };
-    ntrss = {
-      url = "git+https://forgejo@git.rohu-themis.ts.net/bejdenn/ntrss.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =

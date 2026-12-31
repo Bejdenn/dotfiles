@@ -40,13 +40,6 @@ in
                     ROOT_URL = "https://${domain}";
                     SSH_PORT = lib.lists.head config.services.openssh.ports;
                   };
-                mailer = {
-                  ENABLED = true;
-                  SMTP_ADDR = "smtp.fastmail.com";
-                  SMTP_PORT = 587;
-                  FROM = "\"Forgejo\" <homelab@elinis.de>";
-                  USER = "dennis@bejze.de";
-                };
               };
             };
 

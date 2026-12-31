@@ -105,26 +105,6 @@
         "type": "github"
       }
     },
-    "ntrss": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797280682,
-        "narHash": "sha256-N5Xx66c37DAVdYv9Gw3RSLmm6MKZowedWjnBMQ+aNaY=",
-        "ref": "refs/heads/main",
-        "rev": "46f935884df282613e6bda39e7b8b111b00d5c64",
-        "revCount": 7,
-        "type": "git",
-        "url": "https://forgejo@git.rohu-themis.ts.net/bejdenn/ntrss.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://forgejo@git.rohu-themis.ts.net/bejdenn/ntrss.git"
-      }
-    },
     "nvim": {
       "inputs": {
         "flake-parts": [
@@ -158,7 +138,6 @@
         "import-tree": "import-tree",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
-        "ntrss": "ntrss",
         "nvim": "nvim"
       }
     }

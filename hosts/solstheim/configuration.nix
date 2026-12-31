@@ -12,7 +12,6 @@ in
     modules = [
       self.modules.nixos.base
       self.modules.nixos.tailscale
-      inputs.ntrss.nixosModules.default
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "solstheim";
@@ -96,12 +95,6 @@ in
           };
 
           openssh.enable = true;
-
-          ntrss = {
-            enable = true;
-            configFile = "/etc/ntrss/config.json";
-            environmentFile = "/run/secrets/ntrss.env";
-          };
         };
 
         users.users.immich = {
