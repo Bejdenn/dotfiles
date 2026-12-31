@@ -61,8 +61,6 @@ in
             "anki"
             "appcleaner"
             "blender"
-            "claude"
-            "claude-code"
             "connectmenow"
             "discord"
             "docker-desktop"

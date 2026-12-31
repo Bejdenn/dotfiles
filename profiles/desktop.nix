@@ -11,6 +11,7 @@ in
       imports = with self.modules.homeManager; [
         base
         _1password
+        ai
         firefox
         ghostty
         tailscale
@@ -92,6 +93,7 @@ in
       imports = with self.modules.darwin; [
         base
         _1password
+        ai
         firefox
         tailscale
       ];
