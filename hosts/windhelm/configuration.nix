@@ -49,8 +49,6 @@ in
         ];
 
         homebrew = {
-          enable = true;
-          onActivation.cleanup = "zap";
           brews = [
             "cookcli"
             "czkawka"
@@ -89,8 +87,6 @@ in
             "xld"
           ];
         };
-
-        home-manager.users.${username} = self.modules.homeManager.desktop;
 
         system.configurationRevision = self.rev or self.dirtyRev or null;
 

@@ -16,10 +16,7 @@ in
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "markarth";
-        home-manager.users.${username}.imports = with self.modules.homeManager; [
-          desktop
-          gnome
-        ];
+        home-manager.users.${username}.imports = [ self.modules.homeManager.gnome ];
       }
     ];
   };

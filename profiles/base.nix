@@ -61,6 +61,8 @@ in
         ]
         ++ (with self.modules.nixos; [ shell ]);
 
+      home-manager.users.${username}.imports = [ self.modules.homeManager.base ];
+
       environment.systemPackages = (commonPackages pkgs) ++ [
         pkgs.gcc
       ];
@@ -129,6 +131,13 @@ in
         ];
 
       environment.systemPackages = commonPackages pkgs;
+
+      home-manager.users.${username}.imports = [ self.modules.homeManager.base ];
+
+      homebrew = {
+        enable = true;
+        onActivation.cleanup = "zap";
+      };
     };
   };
 

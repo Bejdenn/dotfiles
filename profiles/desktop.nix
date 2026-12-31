@@ -1,15 +1,16 @@
 {
   self,
+  config,
   ...
 }:
 let
+  inherit (config) username;
   name = "desktop";
 in
 {
   flake.modules = {
     homeManager.${name} = {
       imports = with self.modules.homeManager; [
-        base
         _1password
         ai
         firefox
@@ -32,6 +33,8 @@ in
           printing
           tailscale
         ];
+
+        home-manager.users.${username}.imports = [ self.modules.homeManager.${name} ];
 
         services = {
           xserver = {
@@ -97,6 +100,8 @@ in
         firefox
         tailscale
       ];
+
+      home-manager.users.${username}.imports = [ self.modules.homeManager.${name} ];
     };
   };
 

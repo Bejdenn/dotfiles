@@ -1,12 +1,8 @@
 {
   self,
   inputs,
-  config,
   ...
 }:
-let
-  inherit (config) username;
-in
 {
   flake.nixosConfigurations.solstheim = inputs.nixpkgs.lib.nixosSystem {
     modules = [
@@ -15,7 +11,6 @@ in
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "solstheim";
-        home-manager.users.${username} = self.modules.homeManager.base;
       }
       ({ lib, ... }: {
         services = {
