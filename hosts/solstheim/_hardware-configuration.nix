@@ -38,7 +38,7 @@
     };
 
     "/mnt/immich" = {
-      device = "192.168.180.210:/volume1/immich-media";
+      device = "192.168.180.210:/volume1/immich";
       fsType = "nfs";
 
       options = [
