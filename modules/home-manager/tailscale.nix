@@ -1,6 +1,6 @@
 _: {
   flake = {
-    homeModules.tailscale =
+    modules.homeManager.tailscale =
       {
         pkgs,
         lib,

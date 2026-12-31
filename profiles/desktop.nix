@@ -7,34 +7,25 @@ let
 in
 {
   flake = {
-    homeModules.${name} =
+    modules.homeManager.${name} =
       {
-        osConfig,
-        lib,
-        pkgs,
-        ...
-      }:
-      {
-        imports = with self.homeModules; [
+        imports = with self.modules.homeManager; [
           base
           _1password
           firefox
           ghostty
-          gnome
           tailscale
         ];
-
-        homeModules.gnome.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux osConfig.services.desktopManager.gnome.enable;
       };
 
-    nixosModules.${name} =
+    modules.nixos.${name} =
       {
         pkgs,
         lib,
         ...
       }:
       {
-        imports = with self.nixosModules; [
+        imports = with self.modules.nixos; [
           base
           _1password
           docker

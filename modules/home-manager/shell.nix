@@ -1,5 +1,5 @@
 _: {
-  flake.homeModules.shell =
+  flake.modules.homeManager.shell =
     {
       config,
       pkgs,

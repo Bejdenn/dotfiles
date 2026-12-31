@@ -3,7 +3,7 @@ let
   inherit (config) username;
 in
 {
-  flake.nixosModules._1password = {
+  flake.modules.nixos._1password = {
     programs = {
       _1password.enable = true;
       _1password-gui = {

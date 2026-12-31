@@ -1,4 +1,4 @@
 { inputs, ... }:
 {
-  flake.homeModules.neovim = inputs.nvim.homeModules.nvim;
+  flake.modules.homeManager.neovim = inputs.nvim.homeModules.nvim;
 }

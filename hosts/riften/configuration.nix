@@ -10,12 +10,12 @@ in
 {
   flake.nixosConfigurations.riften = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.base
-      self.nixosModules.tailscale
+      self.modules.nixos.base
+      self.modules.nixos.tailscale
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "riften";
-        home-manager.users.${username} = self.homeModules.base;
+        home-manager.users.${username} = self.modules.homeManager.base;
       }
       (
         {

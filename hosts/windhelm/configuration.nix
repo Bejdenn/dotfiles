@@ -92,9 +92,7 @@ in
           ];
         };
 
-        home-manager.users.${username} = self.homeModules.desktop;
-
-        nix.settings.experimental-features = "nix-command flakes";
+        home-manager.users.${username} = self.modules.homeManager.desktop;
 
         system.configurationRevision = self.rev or self.dirtyRev or null;
 

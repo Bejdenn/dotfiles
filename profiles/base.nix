@@ -32,8 +32,8 @@ let
 in
 {
   flake = {
-    homeModules.${name} = {
-      imports = with self.homeModules; [
+    modules.homeManager.${name} = {
+      imports = with self.modules.homeManager; [
         git
         neovim
         shell
@@ -45,12 +45,13 @@ in
       programs.home-manager.enable = true;
     };
 
-    nixosModules.${name} = { pkgs, ... }: {
+    modules.nixos.${name} = { pkgs, ... }: {
       imports =
         with self.modules.generic;
         [
           devenv
           nh
+          nix-settings
         ]
         ++ [
           inputs.home-manager.nixosModules.default
@@ -58,7 +59,7 @@ in
             home-manager.useGlobalPkgs = true;
           }
         ]
-        ++ (with self.nixosModules; [ shell ]);
+        ++ (with self.modules.nixos; [ shell ]);
 
       environment.systemPackages = (commonPackages pkgs) ++ [
         pkgs.gcc
@@ -72,11 +73,6 @@ in
       networking.networkmanager.enable = true;
 
       nix = {
-        settings.experimental-features = [
-          "nix-command"
-          "flakes"
-        ];
-
         gc = {
           automatic = true;
           dates = "weekly";
@@ -123,6 +119,7 @@ in
         [
           devenv
           nh
+          nix-settings
         ]
         ++ [
           inputs.home-manager.darwinModules.default

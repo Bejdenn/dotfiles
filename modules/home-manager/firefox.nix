@@ -1,6 +1,6 @@
 _: {
   flake = {
-    homeModules.firefox =
+    modules.homeManager.firefox =
       {
         config,
         pkgs,

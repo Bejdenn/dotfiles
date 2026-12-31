@@ -3,45 +3,29 @@ let
   inherit (config) username;
 in
 {
-  flake.nixosModules.gnome =
+  flake.modules.nixos.gnome =
+    { pkgs, ... }:
     {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      cfg = config.nixosModules.gnome;
-    in
-    {
-      options = {
-        nixosModules.gnome = {
-          enable = lib.mkEnableOption "nixosModules.gnome";
+      services = {
+        displayManager = {
+          autoLogin.user = username;
+          gdm.enable = true;
         };
+        desktopManager.gnome.enable = true;
       };
 
-      config = lib.mkIf cfg.enable {
-        services = {
-          displayManager = {
-            autoLogin.user = username;
-            gdm.enable = true;
-          };
-          desktopManager.gnome.enable = true;
-        };
-
-        qt = {
-          enable = true;
-          platformTheme = "gnome";
-          style = "adwaita-dark";
-        };
-
-        environment.systemPackages = with pkgs.gnomeExtensions; [
-          alphabetical-app-grid
-          appindicator
-          blur-my-shell
-          night-theme-switcher
-          tophat
-        ];
+      qt = {
+        enable = true;
+        platformTheme = "gnome";
+        style = "adwaita-dark";
       };
+
+      environment.systemPackages = with pkgs.gnomeExtensions; [
+        alphabetical-app-grid
+        appindicator
+        blur-my-shell
+        night-theme-switcher
+        tophat
+      ];
     };
 }

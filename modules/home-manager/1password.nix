@@ -1,5 +1,5 @@
 _: {
-  flake.homeModules._1password = { pkgs, lib, ... }: {
+  flake.modules.homeManager._1password = { pkgs, lib, ... }: {
     programs.git = {
       settings = {
         "gpg \"ssh\"" = {

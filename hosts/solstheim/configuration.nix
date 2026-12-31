@@ -10,13 +10,13 @@ in
 {
   flake.nixosConfigurations.solstheim = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.base
-      self.nixosModules.tailscale
+      self.modules.nixos.base
+      self.modules.nixos.tailscale
       inputs.ntrss.nixosModules.default
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "solstheim";
-        home-manager.users.${username} = self.homeModules.base;
+        home-manager.users.${username} = self.modules.homeManager.base;
       }
       ({ lib, ... }: {
         services = {

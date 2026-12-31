@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.printing =
+  flake.modules.nixos.printing =
     {
       pkgs,
       lib,
