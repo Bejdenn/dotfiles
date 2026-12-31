@@ -7,7 +7,7 @@ _: {
         ...
       }:
       {
-        systemd.user.services.tailscale-systray = {
+        systemd.user.services.tailscale-systray = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           Unit = {
             Description = "Tailscale System Tray";
             Documentation = "https://tailscale.com/kb/1597/linux-systray";

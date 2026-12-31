@@ -2,8 +2,6 @@
   description = "Nix flake";
 
   inputs = {
-    self.submodules = true;
-
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
@@ -23,7 +21,10 @@
         flake-parts.follows = "flake-parts";
       };
     };
-    ntrss.url = "git+https://forgejo@git.rohu-themis.ts.net/bejdenn/ntrss.git";
+    ntrss = {
+      url = "git+https://forgejo@git.rohu-themis.ts.net/bejdenn/ntrss.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

@@ -1,8 +1,10 @@
 _: {
-  flake.modules.generic.nh = _: {
-    programs.nh = {
-      enable = true;
-      flake = "/home/dennisbejze/Projects/dotfiles";
+  flake.modules.generic.nh =
+    { config, ... }:
+    {
+      programs.nh = {
+        enable = true;
+        flake = "${config.users.users.dennisbejze.home}/Projects/dotfiles";
+      };
     };
-  };
 }
