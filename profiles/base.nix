@@ -1,5 +1,11 @@
-{ self, inputs, ... }:
+{
+  self,
+  inputs,
+  config,
+  ...
+}:
 let
+  inherit (config) username;
   name = "base";
   commonPackages =
     pkgs:
@@ -96,7 +102,7 @@ in
         };
       };
 
-      users.users.dennisbejze = {
+      users.users.${username} = {
         isNormalUser = true;
         description = "Dennis Bejze";
         extraGroups = [

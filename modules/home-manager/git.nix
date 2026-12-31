@@ -1,11 +1,5 @@
 _: {
-  flake.homeModules.git =
-    {
-      pkgs,
-      lib,
-      ...
-    }:
-    {
+  flake.homeModules.git = {
       programs.git = {
         enable = true;
         settings = {

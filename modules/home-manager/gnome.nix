@@ -10,14 +10,13 @@ _: {
       let
         cfg = config.homeModules.gnome;
       in
-      with lib;
       {
         options = {
           homeModules.gnome = {
-            enable = mkEnableOption "homeModules.gnome";
+            enable = lib.mkEnableOption "homeModules.gnome";
           };
         };
-        config = mkIf cfg.enable {
+        config = lib.mkIf cfg.enable {
           assertions = [
             {
               assertion = pkgs.stdenv.hostPlatform.isLinux;
@@ -93,6 +92,7 @@ _: {
                 move-to-workspace-3 = [ "<Shift><Super>3" ];
                 move-to-workspace-4 = [ "<Shift><Super>4" ];
                 switch-input-source = [ ];
+                close = [ "<Super>w" ];
               };
 
               "org/gnome/shell/keybindings" = {
@@ -112,19 +112,9 @@ _: {
                 num-workspaces = 5;
               };
 
-              "org/gnome/desktop/wm/keybindings" = {
-                close = [ "<Super>w" ];
-              };
-
               "org/gnome/settings-daemon/plugins/media-keys" = {
                 custom-keybindings = [
-                  "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
                   "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
-                  "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
-                  "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/"
-                  "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/"
-                  "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/"
-                  "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/"
                 ];
               };
 

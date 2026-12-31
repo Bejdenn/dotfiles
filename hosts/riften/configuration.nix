@@ -1,8 +1,12 @@
 {
   self,
   inputs,
+  config,
   ...
 }:
+let
+  inherit (config) username;
+in
 {
   flake.nixosConfigurations.riften = inputs.nixpkgs.lib.nixosSystem {
     modules = [
@@ -11,7 +15,7 @@
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "riften";
-        home-manager.users.dennisbejze = self.homeModules.base;
+        home-manager.users.${username} = self.homeModules.base;
       }
       (
         {

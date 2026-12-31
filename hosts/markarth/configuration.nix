@@ -1,8 +1,12 @@
 {
   self,
   inputs,
+  config,
   ...
 }:
+let
+  inherit (config) username;
+in
 {
   flake.nixosConfigurations.markarth = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
@@ -12,7 +16,7 @@
       {
         imports = [ ./_hardware-configuration.nix ];
         networking.hostName = "markarth";
-        home-manager.users.dennisbejze = self.homeModules.desktop;
+        home-manager.users.${username} = self.homeModules.desktop;
 
         nixosModules.gnome.enable = true;
       }

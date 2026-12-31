@@ -1,29 +1,20 @@
 _: {
   flake.homeModules.ssh =
-    {
-      pkgs,
-      lib,
-      ...
-    }:
+    { lib, ... }:
     {
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
         settings =
-          let
-            servers = [
+          lib.genAttrs
+            [
               "mac-mini"
               "solstheim"
               "riften"
-            ];
-          in
-          lib.mergeAttrsList (
-            lib.map (server: {
-              "${server}" = {
-                ForwardAgent = "yes";
-              };
-            }) servers
-          );
+            ]
+            (_: {
+              ForwardAgent = "yes";
+            });
       };
     };
 }

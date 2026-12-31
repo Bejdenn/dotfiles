@@ -2,18 +2,12 @@ _: {
   flake.homeModules._1password = { pkgs, lib, ... }: {
     programs.git = {
       settings = {
-        gpg = {
-          format = "ssh";
-        };
         "gpg \"ssh\"" = {
           program =
             if pkgs.stdenv.hostPlatform.isLinux then
               "${lib.getExe' pkgs._1password-gui "op-ssh-sign"}"
             else
               "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
-        };
-        commit = {
-          gpgSign = true;
         };
       };
     };

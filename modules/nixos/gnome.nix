@@ -1,27 +1,29 @@
-_: {
+{ config, ... }:
+let
+  inherit (config) username;
+in
+{
   flake.nixosModules.gnome =
     {
       config,
       lib,
-
       pkgs,
       ...
     }:
     let
       cfg = config.nixosModules.gnome;
     in
-    with lib;
     {
       options = {
         nixosModules.gnome = {
-          enable = mkEnableOption "nixosModules.gnome";
+          enable = lib.mkEnableOption "nixosModules.gnome";
         };
       };
 
-      config = mkIf cfg.enable {
+      config = lib.mkIf cfg.enable {
         services = {
           displayManager = {
-            autoLogin.user = "dennisbejze";
+            autoLogin.user = username;
             gdm.enable = true;
           };
           desktopManager.gnome.enable = true;

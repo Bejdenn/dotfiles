@@ -1,12 +1,4 @@
-{ inputs, ... }: {
-  flake.homeModules.neovim =
-    {
-      config,
-      pkgs,
-      lib,
-      ...
-    }:
-    {
-      imports = [ inputs.nvim.homeModules.nvim ];
-    };
+{ inputs, ... }:
+{
+  flake.homeModules.neovim = inputs.nvim.homeModules.nvim;
 }

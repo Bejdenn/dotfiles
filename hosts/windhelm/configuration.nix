@@ -1,18 +1,22 @@
 {
   self,
   inputs,
+  config,
   ...
 }:
+let
+  inherit (config) username;
+in
 {
   flake.darwinConfigurations.windhelm = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       self.modules.darwin.desktop
 
       ({ pkgs, ... }: {
-        users.users.dennisbejze.home = "/Users/dennisbejze";
+        users.users.${username}.home = "/Users/${username}";
 
         system = {
-          primaryUser = "dennisbejze";
+          primaryUser = username;
 
           defaults.dock = {
             orientation = "left";
@@ -88,7 +92,7 @@
           ];
         };
 
-        home-manager.users.dennisbejze = self.homeModules.desktop;
+        home-manager.users.${username} = self.homeModules.desktop;
 
         nix.settings.experimental-features = "nix-command flakes";
 
