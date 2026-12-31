@@ -1,4 +1,4 @@
-{ config, ... }:
+{ self, config, ... }:
 let
   inherit (config) username;
 in
@@ -6,6 +6,8 @@ in
   flake.modules.nixos.gnome =
     { pkgs, ... }:
     {
+      home-manager.users.${username}.imports = [ self.modules.homeManager.gnome ];
+
       services = {
         displayManager = {
           autoLogin.user = username;
