@@ -6,19 +6,18 @@ let
   name = "desktop";
 in
 {
-  flake = {
-    modules.homeManager.${name} =
-      {
-        imports = with self.modules.homeManager; [
-          base
-          _1password
-          firefox
-          ghostty
-          tailscale
-        ];
-      };
+  flake.modules = {
+    homeManager.${name} = {
+      imports = with self.modules.homeManager; [
+        base
+        _1password
+        firefox
+        ghostty
+        tailscale
+      ];
+    };
 
-    modules.nixos.${name} =
+    nixos.${name} =
       {
         pkgs,
         lib,
@@ -89,7 +88,7 @@ in
         ];
       };
 
-    modules.darwin.${name} = {
+    darwin.${name} = {
       imports = with self.modules.darwin; [
         base
         _1password
@@ -98,4 +97,5 @@ in
       ];
     };
   };
+
 }

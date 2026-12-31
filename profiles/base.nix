@@ -31,8 +31,8 @@ let
     ]);
 in
 {
-  flake = {
-    modules.homeManager.${name} = {
+  flake.modules = {
+    homeManager.${name} = {
       imports = with self.modules.homeManager; [
         git
         neovim
@@ -45,7 +45,7 @@ in
       programs.home-manager.enable = true;
     };
 
-    modules.nixos.${name} = { pkgs, ... }: {
+    nixos.${name} = { pkgs, ... }: {
       imports =
         with self.modules.generic;
         [
@@ -113,7 +113,7 @@ in
       system.stateVersion = "25.11";
     };
 
-    modules.darwin.${name} = { pkgs, ... }: {
+    darwin.${name} = { pkgs, ... }: {
       imports =
         with self.modules.generic;
         [
@@ -131,4 +131,5 @@ in
       environment.systemPackages = commonPackages pkgs;
     };
   };
+
 }
