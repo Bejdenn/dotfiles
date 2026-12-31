@@ -36,6 +36,7 @@
         };
 
         environment.systemPackages = with pkgs; [
+          immich-cli
           exiftool
           fdupes
           lazydocker
