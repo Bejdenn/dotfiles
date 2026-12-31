@@ -152,14 +152,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1798714273,
-        "narHash": "sha256-2UErjEbDW291mFwtTpHG5t7ket8mK8aemuq1ZnDlulw=",
-        "path": "/Users/dennisbejze/Projects/nvim",
-        "type": "path"
+        "lastModified": 1798714345,
+        "narHash": "sha256-/a7KDfNj4UB1GYDbLsdU/+6TwfyeMuCdF05RhtNHYlY=",
+        "owner": "Bejdenn",
+        "repo": "nvim",
+        "rev": "95963ae0d5940e645555fa8ee63822b466fddf49",
+        "type": "github"
       },
       "original": {
-        "path": "/Users/dennisbejze/Projects/nvim",
-        "type": "path"
+        "owner": "Bejdenn",
+        "repo": "nvim",
+        "type": "github"
       }
     },
     "root": {
