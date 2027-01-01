@@ -9,6 +9,21 @@ _: {
             message = "The GNOME home module is only supported on Linux.";
           }
         ];
+
+        programs.gnome-shell = {
+          enable = true;
+          extensions = map (package: { inherit package; }) (
+            with pkgs.gnomeExtensions;
+            [
+              alphabetical-app-grid
+              appindicator
+              blur-my-shell
+              night-theme-switcher
+              tophat
+            ]
+          );
+        };
+
         dconf = {
           enable = true;
           settings = {
@@ -37,16 +52,6 @@ _: {
               ];
 
               "always-show-log-out" = true;
-              enabled-extensions = map (pkg: pkg.extensionUuid) (
-                with pkgs.gnomeExtensions;
-                [
-                  alphabetical-app-grid
-                  appindicator
-                  blur-my-shell
-                  night-theme-switcher
-                  tophat
-                ]
-              );
             };
 
             "org/gnome/nautilus/preferences" = {
