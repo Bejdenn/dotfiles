@@ -10,7 +10,6 @@ _: {
             [
               "mac-mini"
               "solstheim"
-              "riften"
             ]
             (_: {
               ForwardAgent = "yes";
