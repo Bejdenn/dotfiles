@@ -20,3 +20,11 @@ switch:
 
 gc:
     nh clean all --keep 5 --keep-since 7d
+
+fmt:
+    nix fmt
+
+# Check formatting and evaluate all hosts
+check:
+    nix flake check
+    nix eval --raw .#darwinConfigurations.windhelm.config.system.build.toplevel.drvPath
