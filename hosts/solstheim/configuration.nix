@@ -12,7 +12,10 @@ in
       self.modules.nixos.base
       self.modules.nixos.tailscale
       {
-        imports = [ ./_hardware-configuration.nix ];
+        imports = [
+          ./_hardware-configuration.nix
+          ./_backup.nix
+        ];
         networking.hostName = hostName;
       }
       (

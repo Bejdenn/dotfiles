@@ -1,0 +1,82 @@
+{ lib, ... }:
+let
+  nas = "192.168.180.210";
+
+  common = {
+    repository = "sftp:nas-backup:/backups/solstheim";
+    passwordFile = "/etc/restic/password";
+  };
+
+  # These use SQLite, which is not safe to copy while it is being written to
+  stoppedServices = lib.concatStringsSep " " [
+    "forgejo.service"
+    "karakeep-web.service"
+    "karakeep-workers.service"
+  ];
+in
+{
+  programs.ssh = {
+    knownHosts.${nas}.publicKey =
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICc7R6w25XZHt24cVr5V6SNGAzSpcFHIP69dCp5ZmR6K";
+    extraConfig = ''
+      Host nas-backup
+        HostName ${nas}
+        User restic
+        IdentityFile /etc/restic/id_ed25519
+        IdentitiesOnly yes
+        BatchMode yes
+        ConnectTimeout 15
+        ServerAliveInterval 15
+    '';
+  };
+
+  services = {
+    postgresqlBackup = {
+      enable = true;
+      # Started by the restic job, so that every snapshot has a fresh dump
+      startAt = [ ];
+    };
+
+    # The NAS copies the repository off-site at 03:00, so both jobs have to be
+    # finished by then
+    restic.backups = {
+      nas = common // {
+        initialize = true;
+        paths = [
+          "/var/backup/postgresql"
+          "/var/lib/forgejo"
+          "/var/lib/karakeep"
+          "/var/lib/paperless"
+        ];
+        exclude = [
+          "/var/lib/forgejo/data/indexers"
+          "/var/lib/paperless/index"
+          "/var/lib/paperless/log"
+        ];
+        backupPrepareCommand = "systemctl stop ${stoppedServices}";
+        backupCleanupCommand = "systemctl start ${stoppedServices}";
+        timerConfig = {
+          OnCalendar = "01:00";
+          Persistent = true;
+        };
+      };
+
+      # Separate from the backup to keep the downtime of the services short
+      nas-maintenance = common // {
+        createWrapper = false;
+        pruneOpts = [ "--keep-daily 7" ];
+        runCheck = true;
+        timerConfig.OnCalendar = "02:00";
+      };
+    };
+  };
+
+  systemd.services = {
+    restic-backups-nas = {
+      wants = [ "postgresqlBackup.service" ];
+      after = [ "postgresqlBackup.service" ];
+      serviceConfig.TimeoutStartSec = "45min";
+    };
+    restic-backups-nas-maintenance.serviceConfig.TimeoutStartSec = "45min";
+  };
+}
