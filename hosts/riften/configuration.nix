@@ -3,14 +3,17 @@
   inputs,
   ...
 }:
+let
+  hostName = baseNameOf ./.;
+in
 {
-  flake.nixosConfigurations.riften = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.${hostName} = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       self.modules.nixos.base
       self.modules.nixos.tailscale
       {
         imports = [ ./_hardware-configuration.nix ];
-        networking.hostName = "riften";
+        networking.hostName = hostName;
       }
       (
         {

@@ -3,15 +3,18 @@
   inputs,
   ...
 }:
+let
+  hostName = baseNameOf ./.;
+in
 {
-  flake.nixosConfigurations.markarth = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.${hostName} = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.modules.nixos; [
       desktop
       gnome
 
       {
         imports = [ ./_hardware-configuration.nix ];
-        networking.hostName = "markarth";
+        networking.hostName = hostName;
       }
     ];
   };

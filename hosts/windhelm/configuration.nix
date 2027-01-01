@@ -6,11 +6,19 @@
 }:
 let
   inherit (config) username;
+  hostName = baseNameOf ./.;
 in
 {
-  flake.darwinConfigurations.windhelm = inputs.nix-darwin.lib.darwinSystem {
+  flake.darwinConfigurations.${hostName} = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       self.modules.darwin.desktop
+
+      {
+        networking = {
+          inherit hostName;
+          localHostName = hostName;
+        };
+      }
 
       ({ pkgs, ... }: {
         users.users.${username}.home = "/Users/${username}";
