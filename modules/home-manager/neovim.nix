@@ -1,4 +1,7 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.neovim = inputs.nvim.homeModules.nvim;
+  flake.modules.homeManager.neovim = {
+    imports = [ inputs.nvim.homeModules.nvim ];
+    home.sessionVariables.MANPAGER = "nvim +Man!";
+  };
 }

@@ -60,32 +60,15 @@ in
 
         programs.localsend.enable = true;
 
-        environment = {
-          # HACK: The eza plugin in zsh cannot reliably apply the aliases
-          # if the default ones are not cleared
-          shellAliases = {
-            l = null;
-            ll = null;
-            ls = null;
-          };
-          localBinInPath = true;
-          sessionVariables = {
-            TERMINAL = "ghostty";
-            MANPAGER = "nvim +Man!";
-          };
-
-          systemPackages = with pkgs; [
-            discord
-            ghostty
-            libreoffice
-            obsidian
-            spotify
-            gnumake
-            libnotify
-            man
-            wl-clipboard
-          ];
-        };
+        environment.systemPackages = with pkgs; [
+          discord
+          gnumake
+          libnotify
+          libreoffice
+          obsidian
+          spotify
+          wl-clipboard
+        ];
 
         fonts.packages = with pkgs; [
           nerd-fonts.jetbrains-mono

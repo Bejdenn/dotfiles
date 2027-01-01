@@ -12,7 +12,6 @@ let
     (with pkgs; [
       bat
       btop
-      eza
       fastfetch
       fd
       fzf

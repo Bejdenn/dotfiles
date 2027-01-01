@@ -8,10 +8,14 @@ _: {
         oh-my-zsh = {
           enable = true;
           plugins = [
-            "eza"
             "git"
           ];
         };
+      };
+
+      programs.eza = {
+        enable = true;
+        enableZshIntegration = true;
       };
 
       home.sessionPath = [

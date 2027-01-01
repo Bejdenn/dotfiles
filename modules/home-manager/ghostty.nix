@@ -20,13 +20,17 @@ _: {
       }
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin { package = null; };
 
+      home.sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        TERMINAL = "ghostty";
+      };
+
       xdg = {
         enable = true;
         terminal-exec = {
           enable = pkgs.stdenv.hostPlatform.isLinux;
           settings = {
             default = [
-              "ghostty.desktop"
+              "com.mitchellh.ghostty.desktop"
             ];
           };
         };
