@@ -73,14 +73,6 @@ in
 
       networking.networkmanager.enable = true;
 
-      nix = {
-        gc = {
-          automatic = true;
-          dates = "weekly";
-          options = "--delete-older-than 7d";
-        };
-      };
-
       time.timeZone = "Europe/Berlin";
 
       i18n = {

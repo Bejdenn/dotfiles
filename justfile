@@ -19,4 +19,4 @@ switch:
     nh os switch
 
 gc:
-    nh clean all
+    nh clean all --keep 5 --keep-since 7d
