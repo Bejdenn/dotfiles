@@ -1,5 +1,5 @@
 _: {
   flake.modules.generic.devenv = _: {
-    programs.devenv.enable = true ;
+    programs.devenv.enable = true;
   };
 }
