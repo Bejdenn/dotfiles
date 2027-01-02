@@ -13,6 +13,11 @@ let
     "karakeep-web.service"
     "karakeep-workers.service"
   ];
+
+  databaseDumps = [
+    "mysql-backup.service"
+    "postgresqlBackup.service"
+  ];
 in
 {
   programs.ssh = {
@@ -37,14 +42,24 @@ in
       startAt = [ ];
     };
 
+    mysqlBackup = {
+      enable = true;
+      databases = [ "grimmory" ];
+      singleTransaction = true;
+    };
+
     # The NAS copies the repository off-site at 03:00, so both jobs have to be
     # finished by then
     restic.backups = {
       nas = common // {
         initialize = true;
         paths = [
+          "/bookdrop"
+          "/books"
+          "/var/backup/mysql"
           "/var/backup/postgresql"
           "/var/lib/forgejo"
+          "/var/lib/grimmory"
           "/var/lib/karakeep"
           "/var/lib/paperless"
         ];
@@ -71,10 +86,13 @@ in
     };
   };
 
+  # Started by the restic job, like the PostgreSQL dump
+  systemd.timers.mysql-backup.enable = false;
+
   systemd.services = {
     restic-backups-nas = {
-      wants = [ "postgresqlBackup.service" ];
-      after = [ "postgresqlBackup.service" ];
+      wants = databaseDumps;
+      after = databaseDumps;
       serviceConfig.TimeoutStartSec = "45min";
     };
     restic-backups-nas-maintenance.serviceConfig.TimeoutStartSec = "45min";
