@@ -54,8 +54,6 @@ in
       nas = common // {
         initialize = true;
         paths = [
-          "/bookdrop"
-          "/books"
           "/var/backup/mysql"
           "/var/backup/postgresql"
           "/var/lib/forgejo"

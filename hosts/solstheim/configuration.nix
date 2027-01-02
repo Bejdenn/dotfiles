@@ -120,9 +120,6 @@ in
             grimmory = {
               enable = true;
               host = "127.0.0.1";
-              # The database stores these paths
-              booksDir = "/books";
-              bookdropDir = "/bookdrop";
               database.passwordFile = "/etc/grimmory/db-password";
             };
 
@@ -130,11 +127,6 @@ in
 
             openssh.enable = true;
           };
-
-          systemd.tmpfiles.rules = [
-            "d /books 0750 grimmory grimmory -"
-            "d /bookdrop 0750 grimmory grimmory -"
-          ];
 
           users.users.immich = {
             uid = 1039;
