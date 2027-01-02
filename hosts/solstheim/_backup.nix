@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   nas = "192.168.180.210";
 
@@ -18,6 +18,8 @@ let
     "mysql-backup.service"
     "postgresqlBackup.service"
   ];
+
+  alert = [ "backup-alert@%N.service" ];
 in
 {
   programs.ssh = {
@@ -96,8 +98,38 @@ in
     restic-backups-nas = {
       wants = databaseDumps;
       after = databaseDumps;
+      onFailure = alert;
       serviceConfig.TimeoutStartSec = "45min";
     };
-    restic-backups-nas-maintenance.serviceConfig.TimeoutStartSec = "45min";
+    restic-backups-nas-maintenance = {
+      onFailure = alert;
+      serviceConfig.TimeoutStartSec = "45min";
+    };
+    mysql-backup.onFailure = alert;
+    postgresqlBackup.onFailure = alert;
+
+    "backup-alert@" = {
+      description = "Send a notification about %i";
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+      path = [ pkgs.curl ];
+      scriptArgs = "%i";
+      # Anyone who knows the topic can read it, so its URL is kept out of the
+      # repository and the process list
+      script = ''
+        printf 'url = "%s"\n' "$(cat "$CREDENTIALS_DIRECTORY/ntfy-url")" |
+          curl --config - --fail --silent --show-error --output /dev/null \
+            --max-time 20 --retry 5 --retry-all-errors \
+            --header "Title: Backup job failed" \
+            --header "Priority: high" \
+            --header "Tags: warning" \
+            --data "$1"
+      '';
+      serviceConfig = {
+        Type = "oneshot";
+        DynamicUser = true;
+        LoadCredential = "ntfy-url:/etc/ntfy/url";
+      };
+    };
   };
 }
