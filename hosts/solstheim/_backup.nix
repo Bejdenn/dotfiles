@@ -77,7 +77,12 @@ in
       # Separate from the backup to keep the downtime of the services short
       nas-maintenance = common // {
         createWrapper = false;
-        pruneOpts = [ "--keep-daily 7" ];
+        pruneOpts = [
+          "--keep-daily 7"
+          # By default, snapshots with different paths are counted separately,
+          # so old ones would never expire after a change to the paths
+          "--group-by host"
+        ];
         runCheck = true;
         timerConfig.OnCalendar = "02:00";
       };
